@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intro Page</title>
+    <style>
+      .header {
+        width:auto;
+        padding: 5px;
+        text-align: center;
+        background: #ffff00;
+        color: black;
+        font-size: 20px;
+        border-radius: 5px;
+        }
+        .slider-container {
+          width: auto;
+          /* margin-left: -6px; */
+          /* margin: 0 auto; */
+          padding: 5px;
+          overflow: hidden;
+          position: relative;
+          /* top:6vh; */
+          border-radius: 10px;
+        }
+      
+        .slider {
+          display: flex;
+          transition: transform 0.5s ease;
+        }
+      
+        .slide {
+          flex: 0 0 100%;
+        }
+      
+        img {
+          width: 100%;
+          margin-top: 5px;
+          height: auto;
+        }
+      
+        .prev, .next {
+          position: absolute;
+          top: 50%;
+          transform: translateY(-50%);
+          cursor: pointer;
+          z-index: 2;
+          background: rgba(255, 255, 255, 0.5);
+          padding: 10px;
+        }
+      
+        .prev {
+          left: 0;
+        }
+        .next {
+          right: 0;
+        }
+        .browse{
+          width: auto;
+          margin-left: 350px;
+
+        }
+        button[type="submit"] {
+                padding: 10px 20px;
+                background-color: #000000;
+                color: white;
+                border: none;
+                border-radius: 4px;
+                cursor: pointer;
+                font-size: 16px;
+            }
+
+            button[type="submit"]:hover {
+                background-color: #45a049;
+          }
+        .im{
+            margin: auto;
+        }
+      </style>
+    </head>
+<body>
+    <div class="header">
+      <h1>WELCOME TO BOOKMYTICKET</h1>
+      <p>Best Movie Ticket Booking Website</p>
+    </div>
+  <div class="slider-container">
+    <div class="slider">
+      <div class="slide"><img src="img/raayan.png" alt="Slide 1"></div>
+      <div class="slide"><img src="img/in2.png" alt="Slide 2"></div>
+      <div class="slide"><img src="img/kalki.png" alt="Slide 3"></div>
+      <div class="slide"><img src="img/dead.png" alt="Slide 4"></div>
+      <div class="slide"><img src="img/boatslide.png" alt="Slide 5"></div>
+      <!-- Add more slides here -->
+    </div>
+    <a class="prev" onclick="prevSlide()">&#10094;</a>
+    <a class="next" onclick="nextSlide()">&#10095;</a>
+  
+  </div>
+  <div class="browse"><button type="submit" onclick="window.location='c3.php'" name="b"><img src="img/browse.png"></button></div>
+  <div class="im"><img src="images/endless.png"></div>
+  <script>
+    let slideIndex = 0;
+  
+    function showSlide(index) {
+      const slides = document.querySelectorAll('.slide');
+      if (index < 0) {
+        slideIndex = slides.length - 1;
+      } else if (index >= slides.length) {
+        slideIndex = 0;
+      } else {
+        slideIndex = index;
+      }
+      const offset = -slideIndex * 100;
+      document.querySelector('.slider').style.transform = `translateX(${offset}%)`;
+    }
+  
+    function prevSlide() {
+      showSlide(slideIndex - 1);
+    }
+  
+    function nextSlide() {
+      showSlide(slideIndex + 1);
+    }
+  
+    // Auto slide
+    setInterval(nextSlide, 3000);
+  </script>
+</body>
+</html>
